@@ -1,4 +1,4 @@
-// Menu, the five openings, the crossed-out list, the ad with sound, and the form.
+// Menu, the five openings, the crossed-out list, and the form.
 (() => {
   const $ = (selector) => document.querySelector(selector);
 
@@ -17,20 +17,6 @@
     if (event.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
   matchMedia("(min-width: 820px)").addEventListener("change", () => setMenu(false));
-
-  /* ---------- the ad with sound ---------- */
-  const dialog = $("dialog");
-  if (dialog) {
-    const film = dialog.querySelector("video");
-    document.querySelectorAll("[data-watch]").forEach((button) => button.addEventListener("click", () => {
-      dialog.showModal();
-      film.currentTime = Number(button.dataset.from || 0);
-      film.play().catch(() => {}); // if the browser blocks it, the play button is still there
-    }));
-    dialog.addEventListener("close", () => film.pause());
-    dialog.addEventListener("click", (event) => event.target === dialog && dialog.close());
-    dialog.querySelector("button").addEventListener("click", () => dialog.close());
-  }
 
   /* ---------- one product, five openings ---------- */
   const reel = $(".reel");

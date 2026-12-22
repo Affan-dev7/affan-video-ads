@@ -15,13 +15,8 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/logo/favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo/phone-icon-180.png">
 <link rel="preload" href="assets/fonts/poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/jar.webp" as="image">
 <link rel="stylesheet" href="styles.css">
-<script>
-// Only laptops get the scrolling ad. Phones, tablets and "reduce motion" get the light page, and never load its pictures.
-window.laptop = matchMedia("(min-width: 820px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-const setScrolls = () => document.documentElement.classList.toggle("scrolls", laptop.matches);
-setScrolls(); laptop.addEventListener("change", setScrolls);
-</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,35 +32,27 @@ setScrolls(); laptop.addEventListener("change", setScrolls);
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 <main id="main">
-<section class="ad" aria-label="A 12-second practice ad, shot by shot">
-  <div class="pin">
-    <canvas aria-hidden="true"></canvas>
-    <div class="hero">
-      <h1>Turn your product photos into ads people stop for</h1>
-      <p>I make short video ads for online brands with AI, then edit them by hand. Your first 12-second ad is free.</p>
-      <div class="actions"><a class="btn" href="#free-ad">Get a free ad</a><button class="textlink" type="button" data-watch>Watch this one with sound</button></div>
-    </div>
-    <button class="mark" type="button" data-watch aria-label="Play the practice ad with sound">
-      <svg viewBox="252 270 520 484" aria-hidden="true">
-        <clipPath id="bar"><path d="M452 270H572L372 754H252Z"/></clipPath>
-        <g class="left"><path d="M452 270H572L372 754H252Z" fill="#0B1B28"/><image href="assets/hero.webp" x="59" y="-186" width="707" height="1257" clip-path="url(#bar)"/></g>
-        <g class="right"><path d="M590 314 772 754H652L530 459Z" fill="#FF6242"/><path d="M610 520 662 551 610 582Z" fill="#0B1B28"/></g>
-      </svg>
-    </button>
-    <p class="clock" aria-hidden="true"></p>
-    <ol class="shots">
-      <li><img src="assets/shots/1.webp" width="720" height="1280" loading="lazy" alt="Close-up of a long ruby earring against a green wall"><div><h2>You see the product before you see a person.</h2><p>The earring fills the screen from the first frame. Nobody has to guess what is being sold.</p></div></li>
-      <li><img src="assets/shots/2.webp" width="720" height="1280" loading="lazy" alt="Black silhouette of a neck and shoulders against white"><div><h2>Then the lights go out.</h2><p>Now the necklace is only an outline. People stay a second longer because they want to see it properly.</p></div></li>
-      <li><img src="assets/shots/3.webp" width="720" height="1280" loading="lazy" alt="Ruby and diamond necklace on a collarbone in sunlight"><div><h2>And here it is.</h2><p>Same neck, hard sunlight, every stone lit. The dark shot before it is what makes this one feel good.</p></div></li>
-      <li><img src="assets/shots/4.webp" width="720" height="1280" loading="lazy" alt="Macro of a pear-shaped ruby pendant ringed with diamonds"><div><h2>Close enough to count the stones.</h2><p>Nobody can pick up a product online. A slow push in is the nearest thing to holding it.</p></div></li>
-      <li><img src="assets/shots/5.webp" width="720" height="1280" loading="lazy" alt="Hand with a square ruby ring held near the lips"><div><h2>End on one thing to want.</h2><p>One hand, one ring and a dark, quiet background. Your logo and Shop Now go here.</p></div></li>
-    </ol>
+<section class="home">
+  <div class="hero">
+    <h1>Turn your product photos into ads people stop for</h1>
+    <p>I make short video ads for online brands with AI, then edit them by hand. Your first 12-second ad is free.</p>
+    <div class="actions"><a class="btn" href="#free-ad">Get a free ad</a></div>
+  </div>
+  <div class="toy">
+    <svg class="mark" viewBox="236 262 560 528" aria-hidden="true">
+      <path class="left" d="M452 270H572L372 754H252Z" fill="#0B1B28"/><path class="right" d="M590 314 772 754H652L530 459Z" fill="#FF6242"/>
+      <g class="jar"><image href="assets/jar.webp" x="357" y="530" width="330" height="257"/><g class="label" transform="translate(512 693)"></g><image class="lid" href="assets/lid.webp" x="357" y="530" width="330" height="257"/></g>
+    </svg>
+    <form class="try">
+      <label for="t-name">Type your product’s name</label>
+      <div><input id="t-name" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Night cream"><button class="btn" type="submit"><span class="tri"></span>Play its ad</button></div>
+    </form>
   </div>
 </section>
 
 <section class="made" id="work">
-  <p>The necklace in this ad doesn’t exist. I made this ad with AI to practise. For your ad I start from photos of your real product, so what people see is what arrives.</p>
-  <p><a class="textlink" href="portfolio.html">See it shot by shot</a></p>
+  <p>That jar is a plain stand-in. For your ad I start from photos of your real product, so what people see is what arrives.</p>
+  <p><a class="textlink" href="portfolio.html">See an ad I’ve made</a></p>
 </section>
 
 <div class="light">
@@ -139,7 +126,16 @@ setScrolls(); laptop.addEventListener("change", setScrolls);
   </form>
 </section>
 
-<dialog aria-label="The practice ad with sound"><video src="assets/ruby-ad.mp4" poster="assets/shots/3.webp" controls playsinline preload="none"></video><button type="button">Close</button></dialog>
+<!-- The quick ad that plays with the visitor's product name (try.js) -->
+<dialog class="show" aria-label="A quick ad for your product">
+  <div class="scene s1"><p>This is</p><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div>
+  <div class="scene s2"><p class="big"></p></div>
+  <div class="scene s3"><p>Open it.</p><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img class="off" src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div>
+  <div class="scene s4"><p class="big"></p><div class="pack"><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div><p class="shop">Shop now</p></div>
+  <div class="slab ink"></div><div class="slab coral"></div>
+  <div class="end"><p>This page made that in your browser with a plain jar. Your ad gets your real product, real scenes and sound.</p><div class="actions"><button class="btn" type="button" data-real>Get a free ad</button><button class="textlink" type="button" data-again>Play it again</button></div></div>
+  <button class="textlink close" type="button">Close</button>
+</dialog>
 </main>
 <footer class="foot">
   <p>Affan Video Ads, Karachi, Pakistan</p>
@@ -149,7 +145,7 @@ setScrolls(); laptop.addEventListener("change", setScrolls);
   <a href="terms.html">Terms</a>
   <a href="#main">Back to top</a>
 </footer>
-<script src="stage.js"></script>
+<script src="try.js"></script>
 <script src="config.js"></script>
 <script src="main.js"></script>
 </body>

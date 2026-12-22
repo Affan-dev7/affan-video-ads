@@ -35,7 +35,6 @@ a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 img, video, canvas { display: block; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
-dialog :focus-visible { outline-color: var(--white); }
 
 .skip { position: fixed; left: var(--edge); top: -80px; z-index: 30; background: var(--ink); color: var(--white); padding: 12px 20px; }
 .skip:focus { top: 12px; }
@@ -73,46 +72,59 @@ dialog :focus-visible { outline-color: var(--white); }
 .menu[aria-expanded="true"] span:first-child { transform: translateY(9px) rotate(45deg); }
 .menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu[aria-expanded="true"] span:last-child { transform: translateY(-9px) rotate(-45deg); }
-/* Reading progress, drawn by the browser itself where supported */
-.head::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: 0 0; }
-@supports (animation-timeline: scroll()) {
-  .head::after { animation: progress linear both; animation-timeline: scroll(root); }
-  @keyframes progress { to { transform: scaleX(1); } }
-}
 
-/* Home, top. The light version (phones, tablets, reduced motion, no JavaScript): words, and the A as a play button */
-.pin { display: flex; flex-direction: column; min-height: calc(100svh - var(--head)); padding: 26px var(--edge) 34px; overflow: hidden; }
+/* Home, top: words, and the A with a jar that carries the visitor's product name (try.js) */
+.home { display: flex; flex-direction: column; min-height: calc(100svh - var(--head)); padding: 26px var(--edge) 34px; overflow: hidden; }
 .hero h1 { font-size: clamp(2.15rem, 10.2vw, 4.6rem); line-height: 1.04; }
 .hero p { margin-top: 16px; max-width: 30em; font-size: 1.0625rem; line-height: 1.5; color: var(--on-sky); }
 .actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
-.mark { display: block; width: min(100%, 560px); margin: auto; padding-top: 28px; -webkit-tap-highlight-color: transparent; }
-.mark svg { display: block; width: 100%; height: auto; max-height: max(230px, 100svh - 480px); overflow: visible; }
-.mark g { transition: transform .4s var(--ease); }
-.mark:hover .left { transform: translateX(-10px); } .mark:hover .right { transform: translateX(10px); }
-.mark:active svg { transform: scale(.98); }
-/* Plays once: the two sides of the A slide together */
-.mark .left { animation: slide .7s var(--ease) backwards; --from: -60px; }
-.mark .right { animation: slide .7s .08s var(--ease) backwards; --from: 60px; }
-@keyframes slide { from { transform: translateX(var(--from)); } }
-.shots, .clock, .ad canvas { display: none; }
+.toy { width: min(100%, 560px); margin: auto; padding-top: 24px; }
+.mark { display: block; width: 100%; height: auto; max-height: max(240px, 100svh - 535px); overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mark text { font: 600 40px Poppins, sans-serif; letter-spacing: -.04em; text-anchor: middle; fill: var(--ink); }
+.mark .lid { transition: transform .45s var(--ease); transform-box: fill-box; transform-origin: 0 60%; }
+@media (hover: hover) { .mark:hover .lid { transform: translateY(-26px) rotate(-7deg); } }
+.mark:active .lid { transform: translateY(-26px) rotate(-7deg); }
+/* Plays once: the A slides together and the jar lands in it */
+.mark .left { animation: slide .7s var(--ease) backwards; --from: translateX(-60px); }
+.mark .right { animation: slide .7s .08s var(--ease) backwards; --from: translateX(60px); }
+.mark .jar { animation: slide .7s .2s var(--ease) backwards; --from: translateY(-90px); }
+@keyframes slide { from { transform: var(--from); } }
+.try { margin-top: 14px; }
+.try label { font-weight: 500; }
+.try div { display: flex; align-items: center; gap: 16px; }
+.try input { flex: 1; min-width: 0; height: 52px; font: inherit; font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); background: none; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: 0 2px; }
+.try input::placeholder { color: #163850; font-weight: 500; opacity: 1; }
+.try input:hover, .try input:focus { border-color: var(--white); } .try input:focus { outline: none; box-shadow: 0 3px 0 var(--ink); }
+.btn .tri { width: 13px; height: 16px; margin-right: 12px; vertical-align: -2px; }
 
-/* The laptop version: one pinned stage, scrolling plays the ad (stage.js) */
-.scrolls .ad { height: 640vh; }
-.scrolls .pin { display: block; position: sticky; top: var(--head); height: calc(100vh - var(--head)); min-height: 0; padding: 0; }
-.scrolls .mark { display: none; }
-.scrolls .ad canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.scrolls .hero { position: absolute; left: var(--edge); top: 50%; transform: translateY(-54%); width: min(48vw, 720px); }
-.scrolls .hero h1 { font-size: clamp(2.5rem, 5.1vw, 5.25rem); line-height: 1.03; }
-.scrolls .hero p { margin-top: 26px; font-size: 1.1875rem; line-height: 1.65; }
-.scrolls .hero .actions { margin-top: 36px; gap: 12px 32px; }
-.scrolls .shots { display: block; }
-.shots li { position: absolute; left: var(--edge); bottom: 15vh; width: min(42vw, 600px); opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .3s, transform .5s var(--ease), visibility 0s .3s; }
-.shots li.on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .08s, transform .6s .08s var(--ease), visibility 0s; }
-.shots h2 { font-size: clamp(2.1rem, 4.3vw, 4.25rem); }
-.shots p { margin-top: 20px; max-width: 27em; font-size: 1.125rem; color: var(--on-sky); }
-.shots img { display: none; }
-.scrolls .clock { display: block; position: absolute; left: var(--edge); top: 9vh; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s; }
-.scrolls .clock.on { opacity: 1; }
+/* The quick ad: hard cuts, only moves and fades, so it stays smooth on a cheap phone */
+.show { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; background: var(--sky); color: var(--ink); container-type: size; }
+.show :focus-visible { outline-color: var(--ink); }
+.scene { position: absolute; inset: 0; visibility: hidden; overflow: hidden; background: var(--sky); }
+.scene.on { visibility: visible; }
+.scene p { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; letter-spacing: -.05em; line-height: .98; font-size: min(21cqw, 24cqh); }
+.scene img { position: absolute; height: auto; max-width: none; }
+.s1 p { top: 13cqh; } .s1 img { --w: min(135cqw, 120cqh); width: var(--w); left: calc(50% - var(--w) * .47); top: 42cqh; }
+.s1.on img { animation: rise 1.5s cubic-bezier(.1, .8, .2, 1) both; } .s1.on p { animation: slam .35s .05s var(--ease) both; }
+.s2 { background: var(--coral); display: grid; place-content: center; } .s2 .big { position: static; } .s2.on .big { animation: slam .3s var(--ease) both; }
+.s3 { background: var(--ink); color: var(--white); } .s3 p { top: 12cqh; } .s3.on p { animation: slam .35s .3s var(--ease) both; }
+.s3 img, .pack img { --w: min(94cqw, 62cqh); width: var(--w); left: calc(50% - var(--w) * .47); top: 42cqh; }
+.s3.on .off { animation: off .8s .22s cubic-bezier(.3, .1, .6, 1) both; }
+.s4 .big { top: 9cqh; } .pack img { --w: min(70cqw, 42cqh); top: 33cqh; }
+.s4.on .pack { animation: rise .6s var(--ease) both; }
+.scene .shop { left: 50%; right: auto; top: 69cqh; transform: translateX(-50%); padding: 12px 46px 12px 24px; font-size: 1.35rem; letter-spacing: -.02em; line-height: 1.3; white-space: nowrap; color: var(--white); background: var(--ink); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%); }
+@keyframes rise { from { transform: translateY(30cqh); } }
+@keyframes slam { from { transform: scale(1.35); opacity: 0; } }
+@keyframes off { to { transform: translate(38cqw, -110cqh) rotate(48deg); } }
+/* The two sides of the A close over the page and open on the ad */
+.show .slab { position: absolute; top: 0; height: 100%; width: calc(60cqw + 42cqh); }
+.slab.ink { right: 50%; margin-right: -21cqh; background: var(--ink); clip-path: polygon(0 0, 100% 0, calc(100% - 41.4cqh) 100%, 0 100%); transform: translateX(-101%); }
+.slab.coral { left: 50%; margin-left: -21cqh; background: var(--coral); clip-path: polygon(41.4cqh 0, 100% 0, 100% 100%, 0 100%); transform: translateX(101%); }
+.show.run .slab { animation: shut 1s cubic-bezier(.6, 0, .3, 1); }
+@keyframes shut { 42%, 55% { transform: none; } }
+.end { position: absolute; left: var(--edge); right: var(--edge); bottom: 22px; max-width: 34em; margin: auto; visibility: hidden; opacity: 0; transition: opacity .3s; font-size: 1rem; line-height: 1.45; }
+.show.done .end { visibility: visible; opacity: 1; } .end .actions { margin-top: 8px; }
+.show .close { position: absolute; top: 14px; right: var(--edge); min-height: 44px; } .show.dark .close { color: var(--white); }
 
 .made { padding: clamp(72px, 9vw, 130px) var(--edge); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 8vw; align-items: end; }
 .made p:first-child { font-size: clamp(1.5rem, 2.7vw, 2.4rem); line-height: 1.32; letter-spacing: -.02em; font-weight: 500; }
@@ -197,11 +209,7 @@ dialog :focus-visible { outline-color: var(--white); }
 .foot p { margin-right: auto; }
 .foot a { padding: 10px 0; }
 
-/* Full ad with sound */
-dialog { border: 0; padding: 0; background: none; color: var(--white); max-width: none; max-height: none; margin: auto; }
-dialog::backdrop { background: rgb(11 27 40 / .95); }
-dialog video { height: min(82vh, 1100px); max-width: 92vw; aspect-ratio: 9 / 16; }
-dialog button { padding: 14px 0; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
+dialog { border: 0; padding: 0; max-width: none; max-height: none; margin: 0; }
 
 /* Portfolio: every ad is one poster. A giant word, the video standing in front of it, and its shots to tap */
 .poster { --word: min(37vw, 46svh); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: hidden; padding: 26px var(--edge) clamp(56px, 7vw, 96px); }
@@ -213,7 +221,6 @@ dialog button { padding: 14px 0; font-weight: 500; text-decoration: underline; t
 .film .cover { position: absolute; inset: 0; width: 100%; } .film.playing .cover { display: none; }
 .film .cover .btn { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); }
 .film .cover:hover .btn::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-.film .btn .tri { width: 13px; height: 16px; margin-right: 12px; vertical-align: -2px; }
 .poster.ink :focus-visible { outline-color: var(--white); }
 .jump { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: min(100%, 440px); margin-top: 26px; }
 .jump button { width: 100%; text-align: center; font-size: .875rem; font-weight: 500; line-height: 1.3; }
@@ -255,7 +262,6 @@ dialog button { padding: 14px 0; font-weight: 500; text-decoration: underline; t
   .head { gap: 20px; }
   .menu { display: block; }
   .nav { position: fixed; inset: var(--head) 0 0; padding: 32px var(--edge); background: var(--sky); flex-direction: column; align-items: flex-start; gap: 6px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; overflow-y: auto; }
-  .head::after { display: none; }
   .nav.open { visibility: visible; opacity: 1; transition: opacity .2s; }
   .nav a { font-size: 2.1rem; font-weight: 600; letter-spacing: -.03em; }
 
@@ -283,32 +289,29 @@ dialog button { padding: 14px 0; font-weight: 500; text-decoration: underline; t
 /* Short phones: a smaller screen, so all five buttons still fit under it */
 @media (max-width: 819px) and (max-height: 720px) { .openings .reel { width: calc(36svh * 9 / 16); } }
 
-@media (max-width: 819px) and (max-height: 620px) and (orientation: portrait) { .pin { padding-top: 18px; } .actions { margin-top: 18px; } .mark { padding-top: 16px; } }
+@media (max-width: 819px) and (max-height: 620px) and (orientation: portrait) { .home { padding-top: 18px; } .home .actions { margin-top: 16px; } .toy { padding-top: 14px; } }
 
-/* A phone on its side: words left, A right */
+@media (min-width: 560px) and (max-width: 819px) and (orientation: portrait) { .mark { max-height: max(240px, 100svh - 610px); } }
+
+/* Words left, the A right */
+@media (min-width: 820px), (max-height: 480px) and (orientation: landscape) {
+  .home { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 4vw; padding-top: 20px; }
+  .hero h1 { font-size: clamp(2.4rem, 5.1vw, 5.25rem); line-height: 1.03; }
+  .hero p { margin-top: 24px; font-size: 1.1875rem; line-height: 1.6; } .home .hero .actions { margin-top: 32px; }
+  .toy { width: min(100%, 600px); margin: 0 0 0 auto; padding-top: 0; }
+  .mark { max-height: calc(100svh - var(--head) - 170px); }
+}
+/* A phone on its side, or a very low window */
 @media (max-height: 480px) and (orientation: landscape) {
-  .pin { flex-direction: row; align-items: center; gap: 4vw; padding: 16px var(--edge); }
-  .hero { width: 56%; flex: none; } .hero h1 { font-size: clamp(1.4rem, 3.9vw, 2rem); }
-  .hero p { margin-top: 8px; font-size: .95rem; line-height: 1.4; } .hero .actions { margin-top: 10px; }
-  .mark { padding: 0; } .mark svg { max-height: calc(100svh - 110px); }
-}
-
-/* Tablets in the light version: words left, A right */
-@media (min-width: 820px) and (min-height: 481px) {
-  html:not(.scrolls) .pin { flex-direction: row; align-items: center; gap: 5vw; min-height: 0; padding-top: 60px; padding-bottom: 70px; }
-  html:not(.scrolls) .hero { width: 50%; flex: none; } html:not(.scrolls) .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
-}
-
-/* Short laptop windows */
-@media (min-width: 820px) and (max-height: 680px) {
-  .scrolls .hero h1 { font-size: clamp(1.85rem, 4.2vw, 3.6rem); }
-  .scrolls .hero p { margin-top: 14px; font-size: 1.05rem; line-height: 1.5; } .scrolls .hero .actions { margin-top: 20px; }
-  .shots li { bottom: 9vh; } .shots h2 { font-size: clamp(1.7rem, 3.4vw, 3rem); } .shots p { margin-top: 12px; font-size: 1rem; }
+  .home { padding: 8px var(--edge) 14px; } .hero h1 { font-size: clamp(1.4rem, 3.9vw, 2rem); }
+  .hero p { margin-top: 8px; font-size: .95rem; line-height: 1.4; } .home .hero .actions { margin-top: 10px; }
+  .mark { max-height: calc(100svh - var(--head) - 105px); } .try { margin-top: 6px; } .try input { height: 44px; font-size: 1.1rem; } .try .btn { padding: 11px 32px 11px 16px; } .btn .tri { margin-right: 8px; }
+  .end { font-size: .875rem; bottom: 10px; } .s4 .big { top: 3cqh; } .pack img { top: 22cqh; } .scene .shop { top: 58cqh; font-size: 1rem; padding: 6px 40px 6px 18px; }
 }
 
 @media (scripting: none) {
   .never li span { background-size: 100% .1em; }
-  .film .cover { display: none; }
+  .film .cover, .try { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -318,9 +321,6 @@ dialog button { padding: 14px 0; font-weight: 500; text-decoration: underline; t
 
 @media print {
   body, .light { background: #fff; color: #000; }
-  .head, .hero .actions, canvas, .reel, .ask, dialog, .mark { display: none !important; }
-  .scrolls .ad, .scrolls .pin { height: auto; position: static; overflow: visible; }
-  .shots { display: block !important; }
-  .scrolls .hero, .shots li { position: static; transform: none; opacity: 1; visibility: visible; width: auto; margin-bottom: 1em; }
+  .head, .hero .actions, .toy, .reel, .ask, dialog { display: none !important; }
   p { color: #222 !important; }
 }
