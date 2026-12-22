@@ -16,7 +16,12 @@
 <link rel="apple-touch-icon" href="assets/logo/phone-icon-180.png">
 <link rel="preload" href="assets/fonts/poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+<script>
+// Only laptops get the scrolling ad. Phones, tablets and "reduce motion" get the light page, and never load its pictures.
+window.laptop = matchMedia("(min-width: 820px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+const setScrolls = () => document.documentElement.classList.toggle("scrolls", laptop.matches);
+setScrolls(); laptop.addEventListener("change", setScrolls);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,18 +34,24 @@
     <a href="about.html">About</a>
   </nav>
   <a class="btn" href="#free-ad">Get a free ad</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 <main id="main">
 <section class="ad" aria-label="A 12-second practice ad, shot by shot">
   <div class="pin">
     <canvas aria-hidden="true"></canvas>
-    <div class="scrim"></div>
     <div class="hero">
       <h1>Turn your product photos into ads people stop for</h1>
       <p>I make short video ads for online brands with AI, then edit them by hand. Your first 12-second ad is free.</p>
       <div class="actions"><a class="btn" href="#free-ad">Get a free ad</a><button class="textlink" type="button" data-watch>Watch this one with sound</button></div>
     </div>
+    <button class="mark" type="button" data-watch aria-label="Play the practice ad with sound">
+      <svg viewBox="252 270 520 484" aria-hidden="true">
+        <clipPath id="bar"><path d="M452 270H572L372 754H252Z"/></clipPath>
+        <g class="left"><path d="M452 270H572L372 754H252Z" fill="#0B1B28"/><image href="assets/hero.webp" x="59" y="-186" width="707" height="1257" clip-path="url(#bar)"/></g>
+        <g class="right"><path d="M590 314 772 754H652L530 459Z" fill="#FF6242"/><path d="M610 520 662 551 610 582Z" fill="#0B1B28"/></g>
+      </svg>
+    </button>
     <p class="clock" aria-hidden="true"></p>
     <ol class="shots">
       <li><img src="assets/shots/1.webp" width="720" height="1280" loading="lazy" alt="Close-up of a long ruby earring against a green wall"><div><h2>You see the product before you see a person.</h2><p>The earring fills the screen from the first frame. Nobody has to guess what is being sold.</p></div></li>
@@ -53,7 +64,7 @@
 </section>
 
 <section class="made" id="work">
-  <p>The necklace you just saw doesn’t exist. I made this ad with AI to practise. For your ad I start from photos of your real product, so what people see is what arrives.</p>
+  <p>The necklace in this ad doesn’t exist. I made this ad with AI to practise. For your ad I start from photos of your real product, so what people see is what arrives.</p>
   <p><a class="textlink" href="portfolio.html">See it shot by shot</a></p>
 </section>
 
@@ -62,18 +73,17 @@
   <div class="pick">
     <div class="top">
       <h2>One product, five openings</h2>
-      <p class="intro">When the same people keep seeing the same ad, they scroll past it and every sale costs you more. It’s easy to think your product is the problem. Often the ad just needs new first seconds. Here are five ways to start an ad for the same face cream.</p>
+      <p class="intro">When the same people keep seeing the same ad, they scroll past it and every sale costs you more. It’s easy to think your product is the problem. Often the ad just needs new first seconds. Here are five ways to start an ad for the same face cream. Tap one to play it.</p>
     </div>
     <div class="choose">
       <ul class="names">
-      <li><button type="button" aria-pressed="false" data-why="Anyone who says yes in their head keeps watching to hear the answer.">Ask a question</button></li>
-      <li><button type="button" aria-pressed="false" data-why="People want to check they aren’t the one doing it wrong.">Point out a mistake</button></li>
-      <li><button type="button" aria-pressed="false" data-why="Tell people not to do something and they want to know why.">Dare them</button></li>
-      <li><button type="button" aria-pressed="false" data-why="The picture does the work. The words only tell people where to look.">Go very close</button></li>
-      <li><button type="button" aria-pressed="false" data-why="Most people watch on mute, so asking for sound feels like there’s something to hear.">Ask for sound</button></li>
+      <li><button type="button" aria-pressed="false" data-why="Anyone who says yes in their head keeps watching to hear the answer."><span class="tri"></span>Ask a question</button></li>
+      <li><button type="button" aria-pressed="false" data-why="People want to check they aren’t the one doing it wrong."><span class="tri"></span>Point out a mistake</button></li>
+      <li><button type="button" aria-pressed="false" data-why="Tell people not to do something and they want to know why."><span class="tri"></span>Dare them</button></li>
+      <li><button type="button" aria-pressed="false" data-why="The picture does the work. The words only tell people where to look."><span class="tri"></span>Go very close</button></li>
+      <li><button type="button" aria-pressed="false" data-why="Most people watch on mute, so asking for sound feels like there’s something to hear."><span class="tri"></span>Ask for sound</button></li>
       </ul>
       <p class="why" aria-live="polite">Anyone who says yes in their head keeps watching to hear the answer.</p>
-      <button class="textlink again" type="button">Play it again</button>
     </div>
   </div>
   <div class="reel">

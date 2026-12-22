@@ -1,8 +1,13 @@
-// The opening of the home page: the logo A holds one still picture from the ad, scrolling opens the A
+// Laptops only. The opening of the home page: the logo A holds one still picture from the ad, scrolling opens the A
 // into the full ad, then scrolling plays the ad shot by shot.
 (() => {
   const ad = document.querySelector(".ad");
-  if (!ad || !document.documentElement.classList.contains("js")) return;
+  if (!ad) return;
+  // Opened small and made wide later? Then start at that moment.
+  if (!laptop.matches) { laptop.addEventListener("change", () => laptop.matches && start(), { once: true }); return; }
+  start();
+
+  function start() {
 
   const FRAME_COUNT = 120;            // 12 seconds at 10 frames a second, in assets/frames
   const FPS = 10;
@@ -24,7 +29,6 @@
   const hero = ad.querySelector(".hero");
   const shots = [...ad.querySelectorAll(".shots li")];
   const clock = ad.querySelector(".clock");
-  const scrim = ad.querySelector(".scrim");
 
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -73,20 +77,10 @@
     if (canvas.height !== height) canvas.height = height;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const aspect = LOGO.w / LOGO.h;
-    const narrow = matchMedia("(max-width: 819px)").matches;
-    const sideways = matchMedia("(orientation: landscape) and (max-height: 480px)").matches; // a phone on its side
-    if (narrow && !sideways) {
-      const w = Math.max(W, H * 9 / 16);
-      view = { x: (W - w) / 2, y: (H - w * 16 / 9) / 2, w, h: w * 16 / 9 };
-      const top = hero.offsetTop + hero.offsetHeight + 24;
-      const h = Math.max(90, Math.min(H - top - 26, W * .88 / aspect));
-      mark = { x: (W - h * aspect) / 2, y: top + (H - top - 26 - h) / 2, w: h * aspect, h };
-    } else {
-      const w = H * 9 / 16;
-      view = { x: Math.min(W * .56, W - w - W * .05), y: 0, w, h: H };
-      const h = Math.min(H * .8, W * (narrow ? .36 : .45) / aspect);
-      mark = { x: W - W * .045 - h * aspect, y: (H - h) * .46, w: h * aspect, h };
-    }
+    const w = H * 9 / 16;
+    view = { x: Math.min(W * .56, W - w - W * .05), y: 0, w, h: H };
+    const h = Math.min(H * .8, W * .45 / aspect);
+    mark = { x: W - W * .045 - h * aspect, y: (H - h) * .46, w: h * aspect, h };
     if (last) draw(...last); // straight away, so a wiped canvas is never seen
     dirty = true;
   };
@@ -134,11 +128,11 @@
   const setShot = (current) => {
     shots.forEach((li, i) => li.classList.toggle("on", i === current));
     clock.classList.toggle("on", current >= 0);
-    scrim.classList.toggle("on", current >= 0);
   };
 
   const tick = (now) => {
     if (!running) return;
+    if (!laptop.matches) { requestAnimationFrame(tick); return; } // window made small: the light page shows
     startedAt ||= now;
     const scrolled = pin.getBoundingClientRect().top - ad.getBoundingClientRect().top;
     const openLength = H * .85;
@@ -184,4 +178,5 @@
     running = entry.isIntersecting;
     if (running && !was) requestAnimationFrame(tick);
   }).observe(ad);
+  }
 })();

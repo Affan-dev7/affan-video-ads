@@ -8,7 +8,7 @@
   const setMenu = (open) => {
     nav.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
-    menu.textContent = open ? "Close" : "Menu";
+    menu.setAttribute("aria-label", open ? "Close menu" : "Menu");
     document.body.style.overflow = open ? "hidden" : "";
   };
   menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
@@ -22,8 +22,7 @@
   const dialog = $("dialog");
   if (dialog) {
     const film = dialog.querySelector("video");
-    document.querySelectorAll("[data-watch]").forEach((button) => button.addEventListener("click", (event) => {
-      event.preventDefault(); // on the portfolio these are links to the video file
+    document.querySelectorAll("[data-watch]").forEach((button) => button.addEventListener("click", () => {
       dialog.showModal();
       film.currentTime = Number(button.dataset.from || 0);
       film.play().catch(() => {}); // if the browser blocks it, the play button is still there
@@ -52,7 +51,10 @@
     let current = 0;
     const show = (index, play) => {
       current = index;
-      names.forEach((name, i) => name.setAttribute("aria-pressed", String(i === index)));
+      names.forEach((name, i) => {
+        name.setAttribute("aria-pressed", String(i === index));
+        name.classList.remove("playing");
+      });
       why.textContent = names[index].dataset.why;
       takes.forEach((take, i) => {
         take.classList.toggle("on", i === index);
@@ -61,19 +63,21 @@
       });
       if (!play) return;
       const take = takes[index];
+      void names[index].offsetWidth; // restarts the filling colour
+      names[index].classList.add("playing");
+      if (take.play) names[index].style.setProperty("--len", `${take.duration || 4}s`); // the colour fills as long as the video runs
       if (take.play) { take.currentTime = 0; take.play().catch(() => {}); return; }
       void take.offsetWidth; // restarts the animation
       take.classList.add("play");
     };
     names.forEach((name, i) => {
-      name.addEventListener("click", () => show(i, !calm));
-      // Only a mouse that really moves counts. Scrolling the list under a still mouse must not switch openings.
-      name.addEventListener("pointermove", (event) => {
-        const moved = event.movementX || event.movementY;
-        if (event.pointerType === "mouse" && moved && i !== current) show(i, !calm);
+      name.addEventListener("click", () => {
+        show(i, true);
+        // On phones the buttons are under the screen, so make sure the whole screen can be seen
+        if (reel.getBoundingClientRect().top < 62) reel.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
       });
     });
-    $(".again").addEventListener("click", () => show(current, true));
+    reel.addEventListener("click", () => show(current, true)); // tapping the screen plays it again
     // Videos start muted, like in a feed. The button only exists once there is a video to hear.
     const videos = takes.filter((take) => take.play);
     if (videos.length) {
@@ -84,7 +88,7 @@
         sound.textContent = muted ? "Turn sound on" : "Turn sound off";
         if (!muted) show(current, true);
       });
-      $(".again").after(sound);
+      why.after(sound);
     }
     show(0, false);
     let seen = false;
