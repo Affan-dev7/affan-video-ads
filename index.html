@@ -15,7 +15,6 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/logo/favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo/phone-icon-180.png">
 <link rel="preload" href="assets/fonts/poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/jar.webp" as="image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -38,20 +37,11 @@
     <p>I make short video ads for online brands with AI, then edit them by hand. Your first 12-second ad is free.</p>
     <div class="actions"><a class="btn" href="#free-ad">Get a free ad</a></div>
   </div>
-  <div class="toy">
-    <svg class="mark" viewBox="236 262 560 528" aria-hidden="true">
-      <path class="left" d="M452 270H572L372 754H252Z" fill="#0B1B28"/><path class="right" d="M590 314 772 754H652L530 459Z" fill="#FF6242"/>
-      <g class="jar"><image href="assets/jar.webp" x="357" y="530" width="330" height="257"/><g class="label" transform="translate(512 693)"></g><image class="lid" href="assets/lid.webp" x="357" y="530" width="330" height="257"/></g>
-    </svg>
-    <form class="try">
-      <label for="t-name">Type your product’s name</label>
-      <div><input id="t-name" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Night cream"><button class="btn" type="submit"><span class="tri"></span>Play its ad</button></div>
-    </form>
-  </div>
+  <svg class="mark" viewBox="252 270 520 484" aria-hidden="true"><path class="left" d="M452 270H572L372 754H252Z" fill="#0B1B28"/><path class="right" d="M590 314 772 754H652L530 459Z" fill="#FF6242"/></svg>
 </section>
 
 <section class="made" id="work">
-  <p>That jar is a plain stand-in. For your ad I start from photos of your real product, so what people see is what arrives.</p>
+  <p>For your ad I start from photos of your real product, so what people see is what arrives.</p>
   <p><a class="textlink" href="portfolio.html">See an ad I’ve made</a></p>
 </section>
 
@@ -126,16 +116,6 @@
   </form>
 </section>
 
-<!-- The quick ad that plays with the visitor's product name (try.js) -->
-<dialog class="show" aria-label="A quick ad for your product">
-  <div class="scene s1"><p>This is</p><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div>
-  <div class="scene s2"><p class="big"></p></div>
-  <div class="scene s3"><p>Open it.</p><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img class="off" src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div>
-  <div class="scene s4"><p class="big"></p><div class="pack"><img src="assets/jar.webp" width="931" height="726" loading="lazy" alt=""><img src="assets/lid.webp" width="931" height="726" loading="lazy" alt=""></div><p class="shop">Shop now</p></div>
-  <div class="slab ink"></div><div class="slab coral"></div>
-  <div class="end"><p>This page made that in your browser with a plain jar. Your ad gets your real product, real scenes and sound.</p><div class="actions"><button class="btn" type="button" data-real>Get a free ad</button><button class="textlink" type="button" data-again>Play it again</button></div></div>
-  <button class="textlink close" type="button">Close</button>
-</dialog>
 </main>
 <footer class="foot">
   <p>Affan Video Ads, Karachi, Pakistan</p>
@@ -145,7 +125,6 @@
   <a href="terms.html">Terms</a>
   <a href="#main">Back to top</a>
 </footer>
-<script src="try.js"></script>
 <script src="config.js"></script>
 <script src="main.js"></script>
 </body>
